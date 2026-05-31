@@ -9,17 +9,17 @@
         <div class="form-floating mb-3">
           <input 
             type="email" 
-            id="userName" 
+            id="email" 
             placeholder="Email" 
             class="form-control" 
-            formControlName="userName"
-            [class.is-invalid]="submitted && loginForm.get('userName')?.errors" 
+            formControlName="email"
+            [class.is-invalid]="submitted && loginForm.get('email')?.errors" 
           />
           <label for="email">Email</label>
-          <span class="text-danger" *ngIf="submitted && loginForm.get('userName')?.hasError('required')">
+          <span class="text-danger" *ngIf="submitted && loginForm.get('email')?.hasError('required')">
             Email is required
           </span>
-          <span class="text-danger" *ngIf="submitted && loginForm.get('userName')?.hasError('email')">
+          <span class="text-danger" *ngIf="submitted && loginForm.get('email')?.hasError('email')">
             Please enter a valid email address
           </span>
         </div>
@@ -45,8 +45,12 @@
           </span>
         </div>
 
+        <div class="form-floading" *ngIf="errorMessages.length > 0">
+              <app-validation-messages [errorMessages]="errorMessages"></app-validation-messages>
+          </div>
+
         <div class="d-grid mt-4 px-1">
-          <button class="btn btn-lg btn-primary" type="submit">Login</button>
+          <button class="btn btn-lg btn-info" type="submit">Login</button>
         </div>
       </form>
 

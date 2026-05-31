@@ -54,18 +54,28 @@
             <span class="text-danger" *ngIf="submitted && registerForm.get('password')?.hasError('required')">
               Password is required
             </span>
+            <span class="text-danger" *ngIf="submitted && registerForm.get('password')?.hasError('minlength')">
+              Password must be at least 6 characters
+            </span>
+            <span class="text-danger" *ngIf="submitted && registerForm.get('password')?.hasError('maxlength')">
+              Password must be less than 15 characters
+            </span>
+          </div>
+
+          <div class="form-floading" *ngIf="errorMessages.length > 0">
+              <app-validation-messages [errorMessages]="errorMessages"></app-validation-messages>
           </div>
 
           <div class="d-grid mt-4 px-1">
-            <button class="btn btn-lg btn-info">SingUp</button>
+            <button class="btn btn-lg btn-info" type="submit">SingUp</button>
           </div>
         </form>
 
-        <div class="mt-4 text-center">
+        <!-- <div class="mt-4 text-center">
           <a class="btn btn-link">
               <h6>Forgot username or password</h6>
           </a>
-        </div>
+        </div> -->
     </main>
   </div>
 </div>
